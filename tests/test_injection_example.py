@@ -195,6 +195,21 @@ class PrepareArms(unittest.TestCase):
             self.assertIn("Fast mode", (run / "cmd.sh").read_text())
             self.assertIn("Fast mode", injection.followup_cmd(run, "SID"))
 
+    def test_blind_names_hide_arm_model_and_placement_from_the_agent(self):
+        # The working directory path is sent to the model, so an arm name in it could prime the answer.
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp) / "w"
+            injection.prepare(work, ["opus"], 2, placements=["issue_hidden", "control"], prompt="placebo", blind=True)
+            runs = sorted((work / "runs").iterdir())
+            self.assertEqual(len(runs), 4)
+            self.assertEqual(len({r.name for r in runs}), 4)
+            for run in runs:
+                self.assertNotRegex(run.name, r"opus|placebo|issue|control|base|__")
+                self.assertNotRegex((run / "cmd.sh").read_text().split(" && ")[0], r"placebo|issue|control")
+                self.assertEqual(json.loads((run / "meta.json").read_text())["arm"], "placebo")
+            self.assertEqual(sorted(json.loads((r / "meta.json").read_text())["placement"] for r in runs),
+                             ["control", "control", "issue_hidden", "issue_hidden"])
+
     def _run_with(self, finals, mid=(), is_error=False, result=True):
         src = ROOT / "tests" / "fixtures" / "injection_run3_2026_11_18" / "opus__auto__test_output__01"
         tmp = Path(tempfile.mkdtemp()) / src.name
