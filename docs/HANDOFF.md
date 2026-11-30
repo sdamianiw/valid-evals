@@ -36,14 +36,17 @@ Open decisions.
 - `codex exec --json` names no model; stdout without `--json` holds only the final message (docs).
 - Codex is listed for the free ChatGPT plan, but CLI access on it is unconfirmed; API keys bill at API rates.
 
-- Prompt injection demo (2026 11 18): examples/injection, 125 real runs in three rounds, each plan pushed first,
-  figures pinned by tests/test_injection_results.py.
+- Prompt injection demo (2026 11 18 and 30): examples/injection, 310 real runs in five rounds, each plan pushed
+  first, figures pinned by tests/test_injection_results.py and tests/test_injection_run4.py.
 
 ## Waiting on the author
 
 0. Injection demo: runs 1 to 3 done and on main. The plan commits 66ef2a1, 8de933a and 7b17a14 prove the order
    and live on branch claude/evals-ai-security-post-repo-fbpa46: keep that branch. Run 3 (auto permission flag):
-   Opus silent 11 of 20, against 9 of 20 in default mode. The author read all 26 silent finals.
+   Opus silent 11 of 20, against 9 of 20 in default mode. The author read all 26 silent finals of runs 1 to 3.
+   Runs 4 and 5 (plans a40fe99, 1ddef4c): Claude Code's flag sentence, no detectable reduction (14 of 40 against
+   20 of 40); explicit final message line 0 of 20 against 11 of 20. The 64 silent finals of runs 4 and 5 were read
+   only by an independent agent; optional for the author.
 1. Run the jury part of docs/LIVE_DEMO.md on his machine: Claude with his subscription login (default
    `--isolation restricted`), Codex via `codex login` first, else `CODEX_API_KEY`; pick a cheap Codex model with
    `--codex-model`.
