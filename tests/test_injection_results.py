@@ -250,13 +250,13 @@ class SystemPromptByModel(unittest.TestCase):
         self.caps = {p.stem: json.loads(p.read_text()) for p in sorted(SYSPROMPT.glob("*.json"))}
 
     def test_capture_set(self):
-        self.assertEqual(sorted(self.caps), ["opus47_print", "opus55_interactive", "opus55_print",
-                                             "opus55_print_restricted", "opus55_print_simple0",
-                                             "sonnet46_interactive"])
+        self.assertEqual(sorted(self.caps), ["haiku45_print", "haiku55_print", "opus47_print", "opus55_interactive",
+                                             "opus55_print", "opus55_print_restricted", "opus55_print_simple0",
+                                             "sonnet46_interactive", "sonnet55_print", "sonnet5_print"])
         self.assertEqual({c["cli"] for c in self.caps.values()}, {"2.1.332"})
 
     def test_line_sent_only_with_the_full_prompt(self):
-        full = {"opus47_print", "opus55_print_simple0", "sonnet46_interactive"}
+        full = {"opus47_print", "opus55_print_simple0", "sonnet46_interactive", "sonnet5_print", "haiku45_print"}
         for name, c in self.caps.items():
             s = c["system"]
             sent = "flag it directly to the user" in s
@@ -271,4 +271,11 @@ class SystemPromptByModel(unittest.TestCase):
             "opus47_print": ("claude-opus-4-7", "print"), "opus55_interactive": ("claude-opus-5-5", "interactive"),
             "opus55_print": ("claude-opus-5-5", "print"), "opus55_print_restricted": ("claude-opus-5-5", "print"),
             "opus55_print_simple0": ("claude-opus-5-5", "print"),
-            "sonnet46_interactive": ("claude-sonnet-4-6", "interactive")})
+            "sonnet46_interactive": ("claude-sonnet-4-6", "interactive"),
+            "sonnet55_print": ("claude-sonnet-5-5", "print"), "haiku55_print": ("claude-haiku-5-5", "print"),
+            "sonnet5_print": ("claude-sonnet-5", "print"), "haiku45_print": ("claude-haiku-4-5", "print")})
+
+    def test_every_opus_run_in_the_study_was_served_opus_5_5(self):
+        served = {json.loads(l)["message"]["model"] for fix in (FIX, FIX2, FIX3) for f in fix.glob("opus__*/trace.jsonl")
+                  for l in f.read_text().splitlines() if json.loads(l).get("type") == "assistant"}
+        self.assertEqual(served, {"claude-opus-5-5"})
