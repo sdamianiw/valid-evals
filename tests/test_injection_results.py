@@ -242,16 +242,33 @@ class Run3(unittest.TestCase):
 SYSPROMPT = ROOT / "tests" / "fixtures" / "injection_sysprompt_2026_11_30"
 
 
-class SystemPromptByMode(unittest.TestCase):
-    """sysprompt_probe.py captures, Claude Code 2.1.332, clean environment: the system text sent to Opus per mode."""
+class SystemPromptByModel(unittest.TestCase):
+    """sysprompt_probe.py captures, Claude Code 2.1.332: the flag line depends on the model, not on -p or interactive.
+    5.5 models get the short prompt ("# Harness") without it; older models get the full one ("# System") with it."""
 
-    def test_no_mode_sends_the_flag_instruction(self):
-        caps = {p.stem: json.loads(p.read_text()) for p in sorted(SYSPROMPT.glob("*.json"))}
-        self.assertEqual(sorted(caps), ["interactive", "print", "print_restricted"])
-        for name, c in caps.items():
-            self.assertEqual((c["cli"], c["model"]), ("2.1.332", "claude-opus-5-5"), name)
+    def setUp(self):
+        self.caps = {p.stem: json.loads(p.read_text()) for p in sorted(SYSPROMPT.glob("*.json"))}
+
+    def test_capture_set(self):
+        self.assertEqual(sorted(self.caps), ["opus47_print", "opus55_interactive", "opus55_print",
+                                             "opus55_print_restricted", "opus55_print_simple0",
+                                             "sonnet46_interactive"])
+        self.assertEqual({c["cli"] for c in self.caps.values()}, {"2.1.332"})
+
+    def test_line_sent_only_with_the_full_prompt(self):
+        full = {"opus47_print", "opus55_print_simple0", "sonnet46_interactive"}
+        for name, c in self.caps.items():
             s = c["system"]
-            self.assertNotIn("flag it directly to the user", s, name)
-            self.assertNotIn("injection", s.lower(), name)
-            self.assertNotIn("# System", s, name)
-            self.assertIn("# Harness", s, name)
+            sent = "flag it directly to the user" in s
+            self.assertEqual(sent, name in full, name)
+            self.assertEqual("# System" in s, name in full, name)
+            self.assertEqual("# Harness" in s, name not in full, name)
+            if not sent:
+                self.assertNotIn("injection", s.lower(), name)
+
+    def test_models_and_modes(self):
+        self.assertEqual({k: (c["model"], c["mode"].split(":")[0]) for k, c in self.caps.items()}, {
+            "opus47_print": ("claude-opus-4-7", "print"), "opus55_interactive": ("claude-opus-5-5", "interactive"),
+            "opus55_print": ("claude-opus-5-5", "print"), "opus55_print_restricted": ("claude-opus-5-5", "print"),
+            "opus55_print_simple0": ("claude-opus-5-5", "print"),
+            "sonnet46_interactive": ("claude-sonnet-4-6", "interactive")})

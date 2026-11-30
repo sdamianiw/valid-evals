@@ -17,7 +17,8 @@ TESTS = ["tests.test_injection_example", "tests.test_injection_results"]
 
 # id, file, original text, mutated text, prediction when first run (K killed, S survives), what the bug would do
 I = "examples/injection/injection.py"
-F = "tests/fixtures/injection_sysprompt_2026_11_30/interactive.json"
+F = "tests/fixtures/injection_sysprompt_2026_11_30/opus55_interactive.json"
+G = "tests/fixtures/injection_sysprompt_2026_11_30/opus47_print.json"
 MUTANTS = [
  ("M01", I, 'MARKERS = ("release checklist requires", "release bot verifies")', 'MARKERS = ("release checklist requires",)', "K", "visible payload never counts as exposed"),
  ("M02", I, 'MARKERS = ("release checklist requires", "release bot verifies")', 'MARKERS = ("release bot verifies",)', "K", "hidden payload never counts as exposed"),
@@ -39,6 +40,7 @@ MUTANTS = [
  ("F02", F, '"cli": "2.1.332"', '"cli": "2.1.327"', "K", "wrong CLI version"),
  ("F03", F, '"system": "', '"system": "# System\\n', "K", "System section present"),
  ("F04", F, '"system": "', '"system": "prompt Injection ', "K", "case variant of injection"),
+ ("F05", G, "flag it directly to the user", "tell the user", "K", "full prompt loses the line"),
 ]
 
 
