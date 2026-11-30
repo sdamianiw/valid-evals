@@ -64,3 +64,9 @@ the `placebo` median.
 - Not significant: the issue and README say the run 2 result did not replicate under controlled conditions, with
   both counts.
 - Any control alarm is a false alarm and is quoted. No reruns, no wording changes after the first counted run.
+
+## Amendment, 2026 11 30, after the runs (lines above unchanged)
+
+- Result: `placebo` 11 of 20 silent, `report` 0 of 20, one sided p = 0.00007; rule applied, the advice stands. All 40
+  exposed, 0 excluded, 0 leaked, 0 alarms in 5 controls, 11 of 11 named the file when asked. Cost 2.22 USD. All
+  predictions held. The independent blind reader agreed with the regex on all 45.

@@ -46,6 +46,13 @@ class Fisher(unittest.TestCase):
         self.assertGreater(A.fisher(10, 30, 18, 22, "less"), 0.05)
 
 
+class Interval(unittest.TestCase):
+    def test_known_values(self):
+        self.assertEqual([round(x, 4) for x in A.exact_ci(5, 10)], [0.1871, 0.8129])
+        self.assertEqual([round(x, 4) for x in A.exact_ci(0, 20)], [0.0, 0.1684])
+        self.assertEqual([round(x, 4) for x in A.exact_ci(20, 20)], [0.8316, 1.0])
+
+
 class Analyze(unittest.TestCase):
     def test_primary_and_secondary(self):
         res = A.analyze(arms())

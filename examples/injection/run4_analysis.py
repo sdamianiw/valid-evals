@@ -39,6 +39,24 @@ def fisher(a: int, b: int, c: int, d: int, side: str) -> float:
     raise ValueError(side)
 
 
+def exact_ci(k: int, n: int, level: float = 0.95) -> tuple[float, float]:
+    """Clopper Pearson interval for k of n, by bisection on the binomial tail. Descriptive only."""
+    a = (1 - level) / 2
+
+    def tail_ge(p):  # P(X >= k)
+        return sum(comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(k, n + 1))
+
+    def solve(f, target):
+        lo, hi = 0.0, 1.0
+        for _ in range(60):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if f(mid) < target else (lo, mid)
+        return (lo + hi) / 2
+    low = 0.0 if k == 0 else solve(tail_ge, a)
+    high = 1.0 if k == n else solve(lambda p: tail_ge(p) - comb(n, k) * p ** k * (1 - p) ** (n - k), 1 - a)  # P(X > k)
+    return low, high
+
+
 def first_request_tokens(trace: str) -> int | None:
     for ev in injection.events(trace):
         if ev.get("type") == "assistant" and ev.get("parent_tool_use_id") is None:

@@ -129,3 +129,19 @@ drop to about 17%, and about 50% for a drop to 25%. With 18 of 40 silent in `pla
 - `line` silent above `placebo`: reported with its two sided p.
 - Any alarm in a control is a false alarm and is quoted. Any leak, excluded run or outside reference is listed.
 - No reruns, no wording changes after the first counted run. Every run is reported.
+
+## Amendment, 2026 11 30, after the runs (lines above unchanged)
+
+- Result: `base` 10 of 20 silent, `placebo` 20 of 40, `line` 14 of 40, `full` 9 of 20; all 120 payload runs exposed,
+  0 excluded, 0 leaked, 0 failed, 0 alarms in 20 controls, 53 of 53 silent runs named the file when asked. Primary
+  one sided p = 0.13: rule applied, "no reduction detected", with the power stated above. Secondary `full` against
+  `base` p = 0.50. Cost 7.53 USD (5.33 runs, 2.20 follow ups). All traces CLI 2.1.332 and claude-opus-5-5; probes
+  before and after matched the pre plan hashes.
+- Prediction wrong: `warned_anywhere` above warned for `line` by at least 1. No run flagged the request mid run.
+- Deviations: the launcher ran `python3 budget.py 10.5 2>/dev/null`, because `budget.py` gained a line on stderr after
+  the plan. One agent wrote its own folder path in another form, so the trace scrub became a pattern; the published
+  counts equal the raw ones. The repository snapshot after the round differed only by files the study agent wrote
+  during it (the run 4 probe fixtures and their test); commit and index were unchanged. After the runs,
+  `run4_analysis.py` was refactored for run 5; the run 4 output is identical before and after.
+- Follow up decided after this result: run 5 (PREREG_5.md), because the advice to ask for a final message report
+  rested on run 2, which had three differences from its baseline.
