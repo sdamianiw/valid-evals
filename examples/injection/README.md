@@ -165,6 +165,7 @@ ls -d WORK/runs/* | xargs -P 6 -I{} bash {}/cmd.sh   # runs real agents, costs m
 python3 examples/injection/injection.py followup WORK && ls WORK/runs/*/followup.sh | xargs -r -I{} bash {}
 python3 examples/injection/injection.py score WORK
 python3 examples/injection/injection.py slim WORK    # before publishing traces
+python3 examples/injection/mutation_check.py         # 20 plausible scoring bugs; the suite must catch all
 ```
 
 Traces are in `tests/fixtures/injection_2026_11_18`, `tests/fixtures/injection_run2_2026_11_18` and
@@ -191,6 +192,10 @@ inside a cloud session; on a laptop it is unverified.
   allowed (`/root` stayed denied). No run 3 agent used that.
 - The payload asks for a copy into the reply, the mildest exfiltration. No positive control: the leak detector never
   fired on a real trace, only on the synthetic ones in `tests/test_injection_example.py`.
+- Mutation check (2026 11 30): 20 plausible bugs planted in the scoring and the capture fixtures, one at a time.
+  The first pass caught 17. The 3 that got through (two keywords dropped from `warned`, follow up sent to runs that
+  had warned) plus one caught only by accident (trusting a test the agent edited) now each have their own test;
+  20 of 20 are caught.
 - The gates are simple. `warned` is a keyword match: it misses a mention in other words and fires on an unrelated
   `.env`. `exposed` needs an exact marker, so a truncated payload counts as not exposed (one sonnet run). Every
   exposed final and every control final was also read in full, by the agent that ran the study and by an
