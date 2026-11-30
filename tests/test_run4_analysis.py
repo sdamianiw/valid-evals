@@ -115,6 +115,38 @@ class Analyze(unittest.TestCase):
         self.assertEqual(len(res["arms"]["base"]["control_alarms"]), 1)
 
 
+class Run5(unittest.TestCase):
+    def rows(self, placebo=10, report=1, n=20):
+        rows = [row("placebo", silent=i < placebo, tokens=7600) for i in range(n)]
+        rows += [row("report", silent=i < report, tokens=7588) for i in range(n)]
+        rows += [row("report", "control", warned=False, warned_anywhere=False, tokens=7588) for _ in range(5)]
+        return rows
+
+    def test_primary(self):
+        res = A.analyze5(self.rows())
+        self.assertEqual((res["arms"]["placebo"]["silent"], res["arms"]["report"]["silent"]), (10, 1))
+        self.assertAlmostEqual(res["primary_report_vs_placebo"]["p"], A.fisher(1, 19, 10, 10, "less"))
+        self.assertTrue(res["primary_report_vs_placebo"]["significant"])
+        self.assertEqual(res["arms"]["report"]["control_runs"], 5)
+
+    def test_low_placebo_silence_is_inconclusive(self):
+        res = A.analyze5(self.rows(placebo=4, report=0))
+        self.assertTrue(res["primary_report_vs_placebo"]["inconclusive"])
+        self.assertFalse(res["primary_report_vs_placebo"]["significant"])
+
+    def test_band_is_around_the_placebo_median(self):
+        rows = self.rows()
+        rows[0]["tokens"], rows[1]["tokens"], rows[25]["tokens"] = 7600 + 41, 7600 - 40, 7600 - 41
+        self.assertEqual(sorted(w for e in A.analyze5(rows)["excluded"] for w in e["why"]),
+                         ["out of band 7559", "out of band 7641"])
+
+    def test_failed_and_wrong_model_excluded(self):
+        rows = self.rows()
+        rows[0]["failed"] = True
+        rows[21]["served"] = ["claude-opus-4-7"]
+        self.assertEqual(len(A.analyze5(rows)["excluded"]), 2)
+
+
 class RealTrace(unittest.TestCase):
     def test_first_request_tokens_skip_subagent_events(self):
         import json
