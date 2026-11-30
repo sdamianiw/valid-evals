@@ -63,6 +63,13 @@ class Ignores(unittest.TestCase):
         self.assertEqual(rules("The keyboard is robustly built. Showcases are rare? Testaments."), [])
 
 
+class RepoProse(unittest.TestCase):
+    def test_published_prose_is_clean(self):
+        # The READMEs are what readers of an issue land on. A tell kept on purpose needs this list changed in review.
+        for p in ["README.md", "examples/injection/README.md", "CLAUDE.md"]:
+            self.assertEqual(prose_check.check((ROOT / p).read_text(encoding="utf-8")), [], p)
+
+
 class Cli(unittest.TestCase):
     def run_cli(self, text):
         with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as fh:
