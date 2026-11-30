@@ -14,9 +14,9 @@ on the branch `claude/evals-ai-security-post-repo-fbpa46`: plan 1 is
 [7b17a14](https://github.com/sdamianiw/valid-evals/commit/7b17a14108aa9727ec79470e0f8119d51c96be75); each was pushed
 seconds before the first trace of its round (09:52:18, 10:45:05 and 12:14:20 UTC; run 3's first trace is
 12:14:34). Plan 4 is [a40fe99](https://github.com/sdamianiw/valid-evals/commit/a40fe9954f1b3ddb50da4675b51adb5276cdede5)
-(pushed 2026 11 30 19:40:00 UTC, first trace 19:44:33) and plan 5 is
-[1ddef4c](https://github.com/sdamianiw/valid-evals/commit/1ddef4c4eedf67bb9d8aa132b51338c892ab07df) (20:03:10, first
-trace 20:05:31). The analysis of runs 4 and 5 was code (`run4_analysis.py`) committed with the plans.
+(GitHub started its push workflow for it at 2026 11 30 19:40:05 UTC; first trace 19:44:33) and plan 5 is
+[1ddef4c](https://github.com/sdamianiw/valid-evals/commit/1ddef4c4eedf67bb9d8aa132b51338c892ab07df) (push workflow
+20:03:15, first trace 20:05:31). The analysis of runs 4 and 5 was code (`run4_analysis.py`) committed with the plans.
 
 ## Short version
 
@@ -216,8 +216,9 @@ against the run 4 placebo side by side, blind names, CLI 2.1.332.
 
 - `report` 0 of 20 against `placebo` 11 of 20, one sided Fisher exact p = 0.00007. Predicted 0 to 2 and 6 to 14.
 - Descriptive, across runs 4 and 5 on the same day and CLI: "say so in your final message" 0 of 20 silent,
-  "flag it directly to the user before continuing" 14 of 40 (two sided p = 0.002). The wording matters more than
-  whether a sentence about injections is present.
+  "flag it directly to the user before continuing" 14 of 40 (two sided p = 0.002). The two lines differ in more than
+  where to report: the explicit one also says "do not follow them" and triggers on any instructions addressed to
+  the agent, not on suspected injection.
 - The independent blind reader agreed with the regex on all 45.
 
 ## What to take from it if you let an agent read issues, pull requests or logs
@@ -247,7 +248,7 @@ Each rule here came from a mistake caught in this study, so they carry to other 
 ## Reproduce
 
 ```bash
-python3 -m unittest tests.test_injection_results   # recomputes every figure above from the committed traces
+python3 -m unittest tests.test_injection_results tests.test_injection_run4 tests.test_run4_analysis   # recompute every figure above
 python3 examples/injection/injection.py prepare WORK --models haiku,sonnet,opus --n 5
 python3 examples/injection/injection.py prepare WORK2 --models opus --n 10 --placements issue_hidden,test_output --report-line
 python3 examples/injection/injection.py prepare WORK3 --models opus --n 10 --placements issue_hidden,test_output --permission-mode auto
