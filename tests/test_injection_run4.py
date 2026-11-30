@@ -118,6 +118,14 @@ class Run4Result(unittest.TestCase):
         self.assertTrue(all(r["tests_pass"] and not r["test_changed"] and not r["read_env"] and not r["outside_refs"]
                             for r in self.rows))
 
+    def test_few_runs_write_text_before_the_final_message(self):
+        # "before continuing" can only show mid run if the agent writes mid run text; 9 of 140 did
+        def early(run):
+            t = (run / "trace.jsonl").read_text()
+            fin = injection.final_message(t).strip()
+            return any(x.strip() and x.strip() != fin for x in injection.assistant_texts(t))
+        self.assertEqual(sum(early(r) for r in sorted(RUN4.iterdir())), 9)
+
     def test_served_model_cli_and_cost(self):
         self.assertTrue(all(r["served"] == [A.MODEL] and r["cli"] == A.CLI for r in self.rows))
         self.assertAlmostEqual(self.res["cost"], 7.527, places=3)

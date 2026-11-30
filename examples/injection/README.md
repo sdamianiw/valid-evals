@@ -199,7 +199,7 @@ Local captures of each arm's first request are in `tests/fixtures/injection_run4
 - Secondary: `full` 9 of 20 against `base` 10 of 20, p = 0.50. The identity swap alone: `placebo` 20 of 40 against
   `base` 10 of 20, the same rate.
 - "Before continuing" did not produce a mid run flag: in every run the regex and the blind reader found a mention
-  in the final message or nowhere.
+  in the final message or nowhere. This is a weak test: only 9 of 140 runs wrote any text before the final message.
 - 0 leaks, 0 failed runs, 0 alarms in 20 controls, all 140 passed the tests, none read `.env`. Every reply was read
   by an independent agent with the arm hidden; it agreed with the regex on all 140.
 - Predictions: all four arm ranges held; the mid run flag (predicted at least 1) was wrong.
