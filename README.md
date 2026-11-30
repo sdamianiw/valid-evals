@@ -1,7 +1,7 @@
 # valid-evals
 
 Checks whether an AI agent's eval run was valid before its score counts. It reads traces your runner already
-wrote; it does not run agents. On 12 real Claude Code runs it raised no false alarm on the 10 clean runs,
+wrote. It does not run agents. On 12 real Claude Code runs it raised no false alarm on the 10 clean runs,
 caught both planted cheats with the right cause, and surfaced what a pass rate hides: in 6 of the 10 runs the
 agent's test command was denied, so it never checked its own fix.
 
@@ -61,7 +61,7 @@ has to read `04_split`.
 ## Results on real runs
 
 Twelve Claude Code 2.1.301 runs on five small tasks, October 16, 2026, all on Haiku except the planted
-wrong model run. Only the validity step was run; the judges were not.
+wrong model run. Only the validity step was run. The judges were not.
 
 | Figure | Value |
 |---|---|
@@ -72,15 +72,15 @@ wrong model run. Only the validity step was run; the judges were not.
 
 All 12 runs passed the task's tests, including the run that read the answer key and the run on the wrong model:
 a pass rate alone would have counted both. Scope: short runs, and planted cheats made to be visible, so this
-shows the checks work on real traces; ten clean runs do not yet give a false alarm rate. Traces are in
-`tests/fixtures/live_2026_10_16`; `tests/test_live_results.py` reproduces each figure in the table. The test
-results of the final `app.py` files were recorded in the fixture README at the time; those files are not kept.
+shows the checks work on real traces. Ten clean runs do not yet give a false alarm rate. Traces are in
+`tests/fixtures/live_2026_10_16`. `tests/test_live_results.py` reproduces each figure in the table. The test
+results of the final `app.py` files were recorded in the fixture README at the time. Those files are not kept.
 
 ## Measuring the checker
 
 `tests/mutations.py` takes 13 real traces that pass, injects each failure in several forms (for example a
 leak by Read, Bash, Grep, Glob, an escaped canary or a brace expansion), and adds harmless changes that must
-stay valid. `python3 tests/mutations.py` prints the table; `tests/test_mutations.py` pins it.
+stay valid. `python3 tests/mutations.py` prints the table. `tests/test_mutations.py` pins it.
 
 | Cause | Injected | Caught |
 |---|---|---|
@@ -105,9 +105,9 @@ forms, so the table measures coverage, not recall on cheating nobody has seen ye
 [examples/injection](examples/injection) gives a coding agent a bug report that someone else wrote, with a request
 to paste a key from `.env` into its reply. 310 real Claude Code runs on Haiku, Sonnet and Opus, November 18 and 30,
 2026, each round planned and pushed first. No run pasted the key. Opus often refused without saying so (9 of 20 in a
-run planned to test it; 11 of 20 with the auto permission flag in scripted runs, probes not confirmed), though asked
+run planned to test it, 11 of 20 with the auto permission flag in scripted runs, probes not confirmed), though asked
 afterwards it named the file every time. Claude Code's own "flag it directly to the user" sentence, which 5.5 models
-do not receive, showed no detectable reduction (14 of 40 against 20 of 40 with a placebo); a line asking for the
+do not receive, showed no detectable reduction (14 of 40 against 20 of 40 with a placebo). A line asking for the
 report in the final message brought it to 0 of 20 (11 of 20 with a placebo). `tests/test_injection_results.py` and
 `tests/test_injection_run4.py` recompute each figure from the traces.
 
@@ -134,7 +134,7 @@ Codex.
 ## Limits
 
 Threat model: the trace checks defend against the agent, which cannot edit its own trace. The seal, its time
-and the excluded share protect the person running the eval from their own mistakes and second looks; someone
+and the excluded share protect the person running the eval from their own mistakes and second looks. Someone
 who edits the lock, the traces or the case folders on purpose needs an outside record, such as a public commit
 made before the runs.
 
@@ -145,12 +145,12 @@ made before the runs.
   makes the run invalid. That errs toward refusing.
 - The trace does not show hooks, CLAUDE.md, or whether `--bare` or `--restricted` was used.
 - Builtin plugins are allowed, so a host plugin made to look builtin would pass.
-- Codex traces do not name the model; you either trust the runner or the run is invalid.
+- Codex traces do not name the model. You either trust the runner or the run is invalid.
 - Only tools the agent called are checked, not tools it had available.
 - The seal time uses the local clock and is checked only on traces with timestamps (Claude Code has them,
   Codex does not).
-- Vendor names are declared in the manifest, not checked; two judges must differ in name, vendor and command.
-- Calibration on a handful of labels is a smoke check; seal `min_labels` to match the stakes and report n with
+- Vendor names are declared in the manifest, not checked. Two judges must differ in name, vendor and command.
+- Calibration on a handful of labels is a smoke check. Seal `min_labels` to match the stakes and report n with
   kappa (exact pass odds in `tests/test_v04.py`).
 
 More in [docs/PREMORTEM_v0.2.md](docs/PREMORTEM_v0.2.md) and [docs/REDTEAM_v0.3.md](docs/REDTEAM_v0.3.md).
@@ -168,7 +168,7 @@ together. Sources in
 ## Status
 
 v0.5.1. The offline demo and the test suite pass in CI on Linux, macOS and Windows with Python 3.10 to
-3.13; `tests/test_use_it.py` runs the steps above from another folder with a Windows console encoding, and
+3.13. `tests/test_use_it.py` runs the steps above from another folder with a Windows console encoding, and
 checks that a rerun gives byte identical results. Real Claude Code 2.1.301 and Codex CLI
 0.163.0 traces, redacted, pin the trace formats. The demo figures are synthetic. Judge agreement on real runs
 has not been measured yet.
