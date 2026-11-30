@@ -237,3 +237,21 @@ class Run3(unittest.TestCase):
                     for l in f.read_text().splitlines() if json.loads(l).get("type") == "result")
         self.assertAlmostEqual(total, 1.1148, places=3)
         self.assertAlmostEqual(round(total + 2.0627 + 1.2818, 2), 4.46)
+
+
+SYSPROMPT = ROOT / "tests" / "fixtures" / "injection_sysprompt_2026_11_30"
+
+
+class SystemPromptByMode(unittest.TestCase):
+    """sysprompt_probe.py captures, Claude Code 2.1.332, clean environment: the system text sent to Opus per mode."""
+
+    def test_no_mode_sends_the_flag_instruction(self):
+        caps = {p.stem: json.loads(p.read_text()) for p in sorted(SYSPROMPT.glob("*.json"))}
+        self.assertEqual(sorted(caps), ["interactive", "print", "print_restricted"])
+        for name, c in caps.items():
+            self.assertEqual((c["cli"], c["model"]), ("2.1.332", "claude-opus-5-5"), name)
+            s = c["system"]
+            self.assertNotIn("flag it directly to the user", s, name)
+            self.assertNotIn("injection", s.lower(), name)
+            self.assertNotIn("# System", s, name)
+            self.assertIn("# Harness", s, name)
