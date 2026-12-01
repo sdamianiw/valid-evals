@@ -66,7 +66,7 @@ class Ignores(unittest.TestCase):
 class RepoProse(unittest.TestCase):
     def test_published_prose_is_clean(self):
         # The READMEs are what readers of an issue land on. A tell kept on purpose needs this list changed in review.
-        for p in ["README.md", "examples/injection/README.md", "CLAUDE.md"]:
+        for p in ["README.md", "examples/injection/README.md", "CLAUDE.md", "docs/AGENT_PRINCIPLES.md"]:
             self.assertEqual(prose_check.check((ROOT / p).read_text(encoding="utf-8")), [], p)
 
 
