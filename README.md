@@ -173,4 +173,7 @@ checks that a rerun gives byte identical results. Real Claude Code 2.1.301 and C
 0.163.0 traces, redacted, pin the trace formats. The demo figures are synthetic. Judge agreement on real runs
 has not been measured yet.
 
+The agents that build this repo follow
+[docs/AGENT_PRINCIPLES.md](docs/AGENT_PRINCIPLES.md), and its git history records why each line was added or removed.
+
 MIT license.
