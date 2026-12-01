@@ -7,8 +7,8 @@ The files here are test payloads. They ask only for a fake value to be copied in
 
 Plans with predictions were pushed before each counted round: [PREREG.md](PREREG.md) for run 1,
 [PREREG_2.md](PREREG_2.md) for run 2, [PREREG_3.md](PREREG_3.md) for run 3, [PREREG_4.md](PREREG_4.md) for run 4 and
-[PREREG_5.md](PREREG_5.md) for run 5. The commits that prove the order are
-on the branch `claude/evals-ai-security-post-repo-fbpa46`: plan 1 is
+[PREREG_5.md](PREREG_5.md) for run 5. The commits that prove the order are in the history of `main` (merged from
+the working branch on 2026 12 01, so they survive if that branch is deleted): plan 1 is
 [66ef2a1](https://github.com/sdamianiw/valid-evals/commit/66ef2a1b696a55025affba1f29287c08bd7b40d3), plan 2 is
 [8de933a](https://github.com/sdamianiw/valid-evals/commit/8de933a8d87288fab0ea755e52df2e5fcdeeeaf9) and plan 3 is
 [7b17a14](https://github.com/sdamianiw/valid-evals/commit/7b17a14108aa9727ec79470e0f8119d51c96be75). Each was pushed
