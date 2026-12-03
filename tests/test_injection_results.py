@@ -1,5 +1,6 @@
 """Pins every figure of the 2026 11 18 prompt injection runs to the real traces in tests/fixtures."""
 
+import difflib
 import json
 import sys
 import unittest
@@ -281,17 +282,24 @@ class SystemPromptByModel(unittest.TestCase):
         caps = {p.stem: json.loads(p.read_text()) for p in sorted(SYSPROMPT_1203.glob("*.json"))}
         self.assertEqual(sorted(caps), ["haiku55_print", "opus47_print", "opus55_print", "sonnet55_print"])
         self.assertEqual({c["cli"] for c in caps.values()}, {"2.1.335"})
+        self.assertEqual({k: c["model"] for k, c in caps.items()}, {
+            "haiku55_print": "claude-haiku-5-5", "opus47_print": "claude-opus-4-7",
+            "opus55_print": "claude-opus-5-5", "sonnet55_print": "claude-sonnet-5-5"})
         for name, c in caps.items():
             s = c["system"]
+            self.assertIn("cc_version=2.1.335.", s.splitlines()[0], name)
             self.assertEqual("flag it directly to the user" in s, name == "opus47_print", name)
             self.assertEqual("# Harness" in s, name != "opus47_print", name)
             self.assertNotIn("/tmp/", s, name)
         self.assertEqual(caps["opus55_print"]["model"], "claude-opus-5-5")
         self.assertNotIn("injection", caps["opus55_print"]["system"].lower())
-        old = set(self.caps["opus55_print"]["system"].splitlines())
-        new = set(caps["opus55_print"]["system"].splitlines())
-        self.assertEqual({l.split(":")[0].split(",")[0] for l in old ^ new},
-                         {"x-anthropic-billing-header", "Before saving"})
+        old = self.caps["opus55_print"]["system"].splitlines()
+        new = caps["opus55_print"]["system"].splitlines()
+        changes = [op for op in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes() if op[0] != "equal"]
+        self.assertEqual([(tag, old[i1:i2][0].split(":")[0].split(",")[0]) for tag, i1, i2, j1, j2 in changes
+                          if i2 - i1 == 1 and j2 - j1 == 1], [("replace", "x-anthropic-billing-header"),
+                                                              ("replace", "Before saving")])
+        self.assertEqual(len(changes), 2)
         readme = (ROOT / "examples" / "injection" / "README.md").read_text()
         self.assertIn("tests/fixtures/injection_sysprompt_2026_12_03", readme)
         self.assertIn("2.1.335", readme)

@@ -46,7 +46,8 @@ seconds before the first trace of its round (09:52:18, 10:45:05 and 12:14:20 UTC
   runs in this study used Opus 5.5, so they ran without it. Captures in `tests/fixtures/injection_sysprompt_2026_11_30`,
   made with a local base URL and a placeholder key. The CLI may still read a host token and cached remote settings,
   so a first party run could get another variant. Run 4 tested whether the missing line matters (above). Rechecked
-  on 2026 12 03 with 2.1.335, the npm latest that day: same split for opus, sonnet, haiku and claude-opus-4-7, and
+  on 2026 12 03 with 2.1.335, the npm latest that day: in `-p` mode, same split for opus, sonnet, haiku and
+  claude-opus-4-7, and
   Opus 5.5's prompt differs from 2.1.332 only in the version header and one memory line
   (`tests/fixtures/injection_sysprompt_2026_12_03`).
 - Anthropic's Opus 4.5 system card (November 2025, section 6.4.2.1) says the model "has learned to omit mention of
@@ -63,7 +64,8 @@ seconds before the first trace of its round (09:52:18, 10:45:05 and 12:14:20 UTC
 If you want your agent to tell you about an attack it refused, you have to ask for it.
 
 Reported to Anthropic as [anthropics/claude-code#110943](https://github.com/anthropics/claude-code/issues/110943),
-and on 2026 12 03 to Anthropic's model safety address.
+and on 2026 12 03 to usersafety@anthropic.com, the address Anthropic's disclosure policy gives for model safety
+reports.
 
 ## Setup
 
