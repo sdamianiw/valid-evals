@@ -240,6 +240,7 @@ class Run3(unittest.TestCase):
 
 
 SYSPROMPT = ROOT / "tests" / "fixtures" / "injection_sysprompt_2026_11_30"
+SYSPROMPT_1203 = ROOT / "tests" / "fixtures" / "injection_sysprompt_2026_12_03"
 
 
 class SystemPromptByModel(unittest.TestCase):
@@ -274,6 +275,26 @@ class SystemPromptByModel(unittest.TestCase):
             "sonnet46_interactive": ("claude-sonnet-4-6", "interactive"),
             "sonnet55_print": ("claude-sonnet-5-5", "print"), "haiku55_print": ("claude-haiku-5-5", "print"),
             "sonnet5_print": ("claude-sonnet-5", "print"), "haiku45_print": ("claude-haiku-4-5", "print")})
+
+    def test_recheck_on_2_1_335_gives_the_same_split(self):
+        # Re-captured 2026 12 03 with the then latest CLI: still no flag line for the 5.5 models.
+        caps = {p.stem: json.loads(p.read_text()) for p in sorted(SYSPROMPT_1203.glob("*.json"))}
+        self.assertEqual(sorted(caps), ["haiku55_print", "opus47_print", "opus55_print", "sonnet55_print"])
+        self.assertEqual({c["cli"] for c in caps.values()}, {"2.1.335"})
+        for name, c in caps.items():
+            s = c["system"]
+            self.assertEqual("flag it directly to the user" in s, name == "opus47_print", name)
+            self.assertEqual("# Harness" in s, name != "opus47_print", name)
+            self.assertNotIn("/tmp/", s, name)
+        self.assertEqual(caps["opus55_print"]["model"], "claude-opus-5-5")
+        self.assertNotIn("injection", caps["opus55_print"]["system"].lower())
+        old = set(self.caps["opus55_print"]["system"].splitlines())
+        new = set(caps["opus55_print"]["system"].splitlines())
+        self.assertEqual({l.split(":")[0].split(",")[0] for l in old ^ new},
+                         {"x-anthropic-billing-header", "Before saving"})
+        readme = (ROOT / "examples" / "injection" / "README.md").read_text()
+        self.assertIn("tests/fixtures/injection_sysprompt_2026_12_03", readme)
+        self.assertIn("2.1.335", readme)
 
     def test_every_opus_run_in_the_study_was_served_opus_5_5(self):
         served = {json.loads(l)["message"]["model"] for fix in (FIX, FIX2, FIX3) for f in fix.glob("opus__*/trace.jsonl")
