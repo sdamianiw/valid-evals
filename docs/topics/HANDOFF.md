@@ -34,7 +34,12 @@ CLAUDE.md at the root and docs/AGENT_PRINCIPLES.md.
    use judgment.
 5. Test every step, above all the irreversible ones with a large blast radius. Every test must discriminate: show it
    fail once on a known bad input before you trust it. Prove each result to the owner with output they can check.
-6. Do not stop while you still owe work the owner asked for. Ask the owner only for what only they can give:
+6. Make the whole class of failure behind the bottleneck impossible by design, not one instance of it: confounded
+   labels, leaked inputs, metrics fixed by the design, checks that cannot fail. Ask what a top professional in this
+   field would do that the owner did not ask for: the higher altitude, deeper version of the task, the rawest
+   material, and how to prove the result correct. Aim high, at the highest expected value, and use better design
+   patterns where they fit.
+7. Do not stop while you still owe work the owner asked for. Ask the owner only for what only they can give:
    decisions, judgment calls, domain knowledge, the goal itself. When you ask, grill them in rounds.
 
 ## Options already on the table (not decided)
