@@ -22,6 +22,15 @@ Each lesson is written as the reason, with the incident that taught it.
 8. **Owed human work piled up.** The author's blind read of run 5 is still pending. Fix: design the study so that no step needs the owner, and any human read is optional and capped at 20 items.
 9. **A late session fix caught by review, not by tests.** The single-model test gap was found by a reviewer. Fix: for each claim, ask "which mutation of the data would this test miss?"
 
+10. **Shape measured at the wrong grain.** Spec v2 measured counts per split, and the design failed on counts per
+    cell: no clean stratum had the supply for a count curve. Fix: before choosing a metric, tabulate supply in the
+    smallest unit the design will match on.
+11. **A detector without label blind baselines.** Clustering by placement alone, which never sees the label, passed
+    the v2 detection rule. Fix: run label blind baselines (placement, model, reply length) through the same rule
+    and claim only what beats them.
+12. **Pipeline input left undefined.** Folder paths, the init event and a follow up file each leaked the label.
+    Fix: define the exact bytes a pipeline reads, and test that no metadata field reaches it.
+
 ## Generalizable rules (already in AGENT_PRINCIPLES.md, restated for this study)
 - Predict, then compare. A mismatch stops the work until it is understood.
 - Done means proven: the evidence must be visible to a checker other than the authors.

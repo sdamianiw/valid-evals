@@ -1,6 +1,6 @@
 # Spec v2: can trace topic models see a silent failure?
 
-Status: v2, 2026 12 05 (v1 metric replaced after measuring the data shape). Design only, nothing run yet. The owner decided repo, budget, scope and launch (see Decisions).
+Status: v2, 2026 12 05. FAILED independent evaluation and red team, see EVAL_V2.md and HANDOFF.md. Do not build from it. Design only, nothing run yet. The owner decided repo, budget, scope and launch (see Decisions).
 Read this file first, then EVIDENCE.md and LESSONS.md in this folder.
 
 ## Goal and why
