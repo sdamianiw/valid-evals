@@ -1,6 +1,6 @@
 # Evidence for choosing the topic modeling experiment (gathered 2026-12-05)
 
-## Prior art (web research, quotes from fetched pages; wording may drift slightly)
+## Prior art (web research, quotes from fetched pages, wording may drift slightly)
 - Shipped trace or conversation clustering:
   - Anthropic Clio (arXiv 2412.13678, Dec 2024). It reconstructs synthetic SUBJECT categories at 94% accuracy (5% random) on 19,476 synthetic transcripts, and says it "is not useful for identifying rare (but possibly very consequential) patterns".
   - Transluce Docent (Mar 2025): "summaries often contain false positives", with no precision or recall published.

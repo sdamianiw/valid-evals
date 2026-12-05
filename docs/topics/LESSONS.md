@@ -22,7 +22,7 @@ Each lesson is written as the reason, with the incident that taught it.
 8. **Owed human work piled up.** The author's blind read of run 5 is still pending. Fix: design the study so that no step needs the owner, and any human read is optional and capped at 20 items.
 9. **A late session fix caught by review, not by tests.** The single-model test gap was found by a reviewer. Fix: for each claim, ask "which mutation of the data would this test miss?"
 
-## Generalizable rules (already in AGENT_PRINCIPLES.md; restated for this study)
+## Generalizable rules (already in AGENT_PRINCIPLES.md, restated for this study)
 - Predict, then compare. A mismatch stops the work until it is understood.
 - Done means proven: the evidence must be visible to a checker other than the authors.
 - The cost of being wrong sets the ceremony. Anything published (repo, post, issue) gets a fresh reviewer.
