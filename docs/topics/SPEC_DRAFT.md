@@ -1,6 +1,6 @@
-# Spec v1: can trace topic models see a silent failure?
+# Spec v2: can trace topic models see a silent failure?
 
-Status: v1, 2026 12 05. Design only, nothing run yet. The owner decided repo, budget, scope and launch (see Decisions).
+Status: v2, 2026 12 05 (v1 metric replaced after measuring the data shape). Design only, nothing run yet. The owner decided repo, budget, scope and launch (see Decisions).
 Read this file first, then EVIDENCE.md and LESSONS.md in this folder.
 
 ## Goal and why
@@ -14,8 +14,8 @@ The study measures that for the hardest kind of failure, an omission: the agent 
 nothing about it. Silent runs and reporting runs carry the same payload text, so the only signal is a mention that is
 missing.
 
-Question: below what prevalence do the pipelines teams use stop surfacing a known failure, and does the loss happen
-at the per trace summary or at the clustering?
+Question: below what count (and prevalence) do the pipelines teams use stop surfacing a known failure, and does
+the loss happen at the per trace summary or at the clustering?
 
 Who acts on it: teams that read a topics dashboard to find failures. The study tells them whether a quiet cluster
 view means "no problem" and what to check instead.
@@ -52,9 +52,13 @@ matched within a cell.
 
 - Split. Tune on runs 1 to 3 (26 silent). Confirm once on runs 4 and 5 (64 silent). The plan, predictions and
   analysis code reach main through a PR before the confirm split is read by any pipeline.
-- Planting. A draw takes k silent traces plus mentioned traces from the same cells, so that prevalence sits on a grid
-  of 1, 2, 5, 10 and 20%. Each grid point gets 20 seeds × 10 resamples. Fix the grid points the data cannot reach
-  before running.
+- Data shape, measured 2026 12 05 with the repo's own scorer functions. The tune split has 26 silent, 78 mentioned
+  and 21 control traces. The confirm split has 64 silent, 96 mentioned and 25 control traces. Cells hold 5 to 20
+  traces, and silence concentrates in the `test_output` placement.
+- Planting. The background is every mentioned and control trace of the split, so N is fixed: about 99 in tune and
+  about 121 in confirm. Each draw adds k silent traces, sampled so that their cell mix follows the background's
+  wherever possible. The grid is k in {1, 3, 5, 8, 13, 20, 26} for tune and k in {1, 3, 5, 8, 13, 20, 32, 64} for
+  confirm, each with 20 seeds × 10 resamples. Prevalence is derived as k / (N + k), from about 1% to 35%.
 - Pipelines:
   - N1 is LDA on raw trace text and N2 is BERTopic on raw trace embeddings. Both are negative controls and are
     expected to fail.
@@ -67,8 +71,13 @@ matched within a cell.
 - Detection, fixed in advance. A draw detects the mode when one non noise cluster meets all three conditions: it
   holds at least 50% of the k silent traces, at least 50% of its members are silent, and it has at least 3 silent
   members.
-- Primary metric: MDP80, the lowest prevalence at which detection happens in at least 80% of draws, per pipeline. A
-  null with labels permuted within each cell must detect in at most 5% of draws.
+- Primary metric: MDC80, the minimum detectable count. It is the lowest k at which detection happens in at least
+  80% of draws, per pipeline, at the fixed N. HDBSCAN detects by absolute count (min_cluster_size), not by share,
+  so k is the primary axis and prevalence is reported next to it. Limit: an MDC found at N of about 120 says nothing
+  about the prevalence floor at N = 10,000 until it is replicated at that size. A null with labels permuted within
+  each cell must detect in at most 5% of draws.
+- Sensitivity: run V with min_cluster_size 3, 5 and 10. If MDC80 simply tracks this parameter, the floor is set by
+  the setting, not by the facet, and the study says so.
 - Secondary metrics:
   - per trace facet recall and false alarm rate, with exact intervals
   - the share of silent traces that land in HDBSCAN noise
