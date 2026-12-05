@@ -12,6 +12,17 @@ CLAUDE.md at the root and docs/AGENT_PRINCIPLES.md.
   separated from placement, the headline number is set by the design, and the inputs leak the label.
 - Nothing has been built or run. No LLM money has been spent on this study.
 
+## The bottleneck you own
+
+- Root cause: no clean set of traces exists in which silence varies independently of everything else. In the owned
+  data, silence is tied to placement, arm, model, permission mode and file layout, and the one clean stratum
+  (confirm, Opus, `test_output`) holds only 49 silent and 31 mentioned traces. Every v2 metric failed because of
+  that. No choice of metric fixes it.
+- Main constraint: ground truth must stay deterministic, and the whole study must fit 40 USD of LLM spend and 2
+  execution sessions.
+- Your job is to remove this bottleneck, or to show with evidence that it cannot be removed within the constraints
+  and say what the study can still claim. How you do it is yours.
+
 ## Your mandate (from the owner)
 
 1. Attack the premise first. Diagnose before you fix. The first question is whether this is worth building, and
@@ -19,7 +30,12 @@ CLAUDE.md at the root and docs/AGENT_PRINCIPLES.md.
 2. Explore, evaluate, then choose the strategy. The design is yours. Predict, run, compare.
 3. Iterate the spec before building anything. Build only once a spec passes an independent evaluation and a red
    team (round 2 at most, then decide).
-4. Work autonomously, loop until verified, and take the highest expected value step each time.
+4. Work autonomously, loop until verified, and take the highest expected value step each time. Be ambitious and
+   use judgment.
+5. Test every step, above all the irreversible ones with a large blast radius. Every test must discriminate: show it
+   fail once on a known bad input before you trust it. Prove each result to the owner with output they can check.
+6. Do not stop while you still owe work the owner asked for. Ask the owner only for what only they can give:
+   decisions, judgment calls, domain knowledge, the goal itself. When you ask, grill them in rounds.
 
 ## Options already on the table (not decided)
 
