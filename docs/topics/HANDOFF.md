@@ -3,6 +3,17 @@
 Read this first, then EVAL_V2.md, SPEC_DRAFT.md, EVIDENCE.md and LESSONS.md in this folder. The repo rules are in
 CLAUDE.md at the root and docs/AGENT_PRINCIPLES.md.
 
+Update, 2026 12 06: the study continues in the repo `sdamianiw/trace-topics`, branch `claude/trace-topics-design`.
+Read its `docs/HANDOFF.md` and `docs/SPEC.md` for the current state. This file is kept as the starting point. Three
+statements below turned out wrong, each checked on 2026 12 05:
+
+- "Only the confirm split is free of leaked paths." The confirm traces name the arm through the run folder in every
+  tool command (`k1` to `k8`, `j1` to `j3`). The new repo rewrites it and guards it with a test.
+- "The one clean stratum (confirm, Opus, `test_output`)." Inside it, 10 of the 31 mentioning runs come from the
+  `report` arm, and silent runs saw the payload twice in 46 of 49 traces against 14 of 31.
+- "The measured 0.046 USD per run." That is 14.21 USD over 310 runs and includes the follow up calls (3.51 USD). The
+  traces alone cost 10.70 USD.
+
 ## Where it stands
 
 - The question: vendors ship topic or cluster views over agent traces (Braintrust, Langfuse, LangSmith, PostHog,
