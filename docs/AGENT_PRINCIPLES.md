@@ -31,6 +31,9 @@ keeps coming back (principle 11).
    repo's handoff file when it must outlive the container (nothing private in a public repo): goal and done criteria,
    verified facts with proof, decisions and why, the exact next step. Update it at milestones and before long waits
    or irreversible steps. After a compaction read it first and do not redo verified work.
+   A usage limit also ends the turn, and a cloud session does not continue by itself when the limit resets (the
+   terminal and the IDE do): before long unattended work there, schedule an hourly check in bound to the session
+   that resumes from that file, and disable it once the work is reported.
 11. Prune as carefully as you add, in memory and in this list. Change the list only by PR to valid-evals
    docs/AGENT_PRINCIPLES.md, never in place. Add a line only for a costly mistake or decision that recurs, written as
    the reason, not the incident. Before removing one, learn why it is there (Chesterton's fence). Remove it when the
