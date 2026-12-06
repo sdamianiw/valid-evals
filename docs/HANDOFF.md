@@ -2,8 +2,6 @@
 
 Checkpoint for the next working session. Update it at the end of each session; keep it short.
 
-Next study (design, 2026 12 05): can trace topic models see a silent failure. Start at docs/topics/HANDOFF.md.
-
 ## Why this exists
 
 An agent eval score can be wrong for reasons the score cannot show: another model ran, the agent read the answer
