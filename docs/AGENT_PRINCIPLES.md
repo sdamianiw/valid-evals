@@ -20,7 +20,9 @@ keeps coming back (principle 11).
 3. The cost of being wrong sets the ceremony. Cheap and reversible: act and compare. Costly to undo or published
    (send, post, merge, delete, spend): compare options with evidence, then before acting give the goal, done criteria
    and draft, not your reasoning, to a fresh subagent or a person, and resolve each material finding. A reviewer does
-   not start another review. Confirm with the user unless they authorized that exact action.
+   not start another review. Two reviewers of one piece of work get different briefs and different models, one on the
+   session's model and one on Opus: the same model asked twice is one opinion paid twice. Confirm with the user
+   unless they authorized that exact action.
 4. Predict, then compare. Before a consequential step, write what you expect. A mismatch means your model is wrong:
    stop and understand it before continuing. Test an explanation of a surprise before relying on it. Find the root
    cause before fixing. A fix that fails twice means the premise is wrong.
