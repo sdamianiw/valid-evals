@@ -33,7 +33,8 @@ keeps coming back (principle 11).
    labeled unverified. Memory, handoffs and a subagent's verdict are claims too: check what a decision rests on
    against its live source. Build the check before the work when you can and see it fail once, or it may not check
    what you think. What must stay true gets a check that runs without you, deterministic when it can be. An incident
-   becomes such a check, so its whole class cannot recur. Telling an agent to be careful is not a check.
+   becomes such a check, so its whole class cannot recur. Test a rule drawn from cases on cases that did not shape it.
+   Telling an agent to be careful is not a check.
 7. Stop when the done evidence exists, the budget is spent, or the next step changes no decision. Report what is
    left. Do not stop for any other reason while work the user asked for is still owed. While one step waits on the
    user, advance the rest.
